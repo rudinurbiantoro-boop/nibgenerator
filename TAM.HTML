@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data NIB</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 50px; background: #f7f7f7; }
+.container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+h2 { text-align: center; color: #333; }
+p { font-size: 16px; margin: 10px 0; }
+.label { font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Data NIB</h2>
+<p><span class="label">Nama:</span> <span id="nama"></span></p>
+<p><span class="label">Username:</span> <span id="username"></span></p>
+<p><span class="label">Password:</span> <span id="password"></span></p>
+<p><span class="label">Email:</span> <span id="email"></span></p>
+<p><span class="label">NIB:</span> <span id="nib"></span></p>
+</div>
+
+<script>
+function getParameterByName(name) {
+    name = name.replace(/[\[\]]/g, '\\$&');
+    const url = window.location.href;
+    const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)');
+    const results = regex.exec(url);
+    if (!results) return '';
+    if (!results[2]) return '';
+    return decodeURIComponent(results[2].replace(/\+/g, ' '));
+}
+
+document.getElementById('nama').textContent = getParameterByName('nama');
+document.getElementById('username').textContent = getParameterByName('username');
+document.getElementById('password').textContent = getParameterByName('password');
+document.getElementById('email').textContent = getParameterByName('email');
+document.getElementById('nib').textContent = getParameterByName('nib');
+</script>
+</body>
+</html>

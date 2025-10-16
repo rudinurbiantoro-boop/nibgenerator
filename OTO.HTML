@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator QR NIB - Online</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 30px; background: #f7f7f7; }
+h2 { text-align: center; color: #333; }
+.container { max-width: 700px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+input { width: 100%; padding: 8px; margin: 6px 0; border-radius: 6px; border: 1px solid #ccc; }
+button { padding: 10px 15px; margin: 5px; border: none; border-radius: 6px; cursor: pointer; }
+#generate { background: #007bff; color: white; }
+#print { background: #28a745; color: white; float: right; }
+#qrcode { text-align: center; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Generator QR NIB - Online</h2>
+<label>Nama</label>
+<input type="text" id="nama" placeholder="Masukkan Nama">
+<label>Username</label>
+<input type="text" id="username" placeholder="Masukkan Username">
+<label>Password</label>
+<input type="text" id="password" placeholder="Masukkan Password">
+<label>Email</label>
+<input type="text" id="email" placeholder="Masukkan Email">
+<label>Nomor NIB</label>
+<input type="text" id="nib" placeholder="Masukkan Nomor NIB">
+
+<button id="generate">Buat QR</button>
+<button id="print">Cetak QR</button>
+<div id="qrcode"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Ganti ini dengan URL hosting kamu
+const BASE_URL = "https://username.github.io/nib-qr-generator/tampil.html";
+
+let qrcode = null;
+document.getElementById('generate').addEventListener('click', function(){
+  const nama = document.getElementById('nama').value.trim();
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const nib = document.getElementById('nib').value.trim();
+
+  if(!nama||!username||!password||!email||!nib){
+    alert('Semua data wajib diisi!');
+    return;
+  }
+
+  const params = `nama=${encodeURIComponent(nama)}&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}&email=${encodeURIComponent(email)}&nib=${encodeURIComponent(nib)}`;
+  const link = `${BASE_URL}?${params}`;
+
+  document.getElementById('qrcode').innerHTML = '';
+  qrcode = new QRCode(document.getElementById('qrcode'), {
+    text: link,
+    width: 200,
+    height: 200
+  });
+});
+
+document.getElementById('print').addEventListener('click', function(){
+  window.print();
+});
+</script>
+</body>
+</html>
